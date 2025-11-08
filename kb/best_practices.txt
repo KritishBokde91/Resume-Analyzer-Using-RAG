@@ -1,0 +1,13 @@
+Resume Best Practices & Improvement Tips
+
+- Tailor every resume to the specific job description
+- Start every bullet with strong action verbs: Led, Developed, Optimized, Increased, Reduced, Implemented, Designed
+- Quantify everything: "Increased sales 47%" not "Improved sales"
+- Use STAR format in bullets: Situation-Task-Action-Result
+- Professional summary: 3-5 sentences highlighting value proposition
+- Skills section: 8-15 relevant skills, include both hard and soft
+- Include hyperlinks for LinkedIn/GitHub/portfolio
+- Reverse chronological order
+- GPA only if >3.5 and recent graduate
+- Projects section for tech roles with tech stack and outcomes
+- Keep total length scannable in 7-10 seconds

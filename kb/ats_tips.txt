@@ -1,0 +1,12 @@
+ATS-Friendly Resume Guidelines
+
+- Use standard section headings exactly: Professional Summary, Work Experience, Education, Skills, Certifications, Projects
+- Avoid tables, columns, headers/footers, images, graphics, text boxes
+- Use standard fonts: Arial, Calibri, Times New Roman, Garamond (10-12 pt)
+- Left-align all text
+- Use common bullet symbols: • or -
+- Save as .pdf (text-based, not scanned)
+- Include exact keywords/phrases from the job description
+- No abbreviations unless universally known (e.g., use "Bachelor of Science" not "B.Sc.")
+- One page for <10 years experience, max two pages
+- High ATS score factors: clean parsing, keyword density 70-80%, standard structure, no special characters
