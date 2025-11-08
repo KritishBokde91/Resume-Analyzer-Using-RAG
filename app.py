@@ -1,16 +1,22 @@
 import streamlit as st
 import json
 from pdf_parser import get_resume_text
-from rag_analyzer import extract_structured, get_analysis
+from rag_analyzer import extract_structured, get_analysis, GPU_AVAILABLE, GPU_INFO
 
-st.set_page_config(page_title="RAG Resume Parser", layout="wide")
+st.set_page_config(page_title="RAG Resume Parser", layout="wide", page_icon="📄")
 st.title("Resume Parser – RAG + Ollama Llama 3.2")
+
+# Display GPU status
+if GPU_AVAILABLE:
+    st.success(f"🚀 GPU Accelerated: {GPU_INFO}")
+else:
+    st.warning(f"⚠️  Running on CPU: {GPU_INFO} (GPU not detected)")
 
 st.info(
     """
-**Upload PDF → Parse → RAG → ATS Score + Expert Feedback**  
-All local. No API. Powered by Llama 3.2 + FAISS.
-"""
+    **Upload PDF → Parse → RAG → ATS Score + Expert Feedback**  
+    All local. No API. Powered by Llama 3.2 + FAISS.
+    """
 )
 
 uploaded_file = st.file_uploader("Upload **PDF** resume", type=["pdf"])

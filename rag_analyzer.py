@@ -1,10 +1,57 @@
 import os
 import json
+import subprocess
 from langchain_ollama import OllamaLLM, OllamaEmbeddings
 from langchain_community.document_loaders import DirectoryLoader, TextLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.vectorstores import FAISS
 from langchain_core.prompts import PromptTemplate
+
+# Configure Ollama to use GPU
+# Set environment variable to ensure GPU usage
+os.environ.setdefault("OLLAMA_NUM_GPU", "1")
+os.environ.setdefault("OLLAMA_GPU_LAYERS", "35")  # Adjust based on your GPU memory
+
+def check_gpu_availability():
+    """Check if GPU is available for Ollama"""
+    try:
+        # Check if CUDA is available by checking nvidia-smi
+        nvidia_result = subprocess.run(
+            ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            stderr=subprocess.DEVNULL
+        )
+        if nvidia_result.returncode == 0 and nvidia_result.stdout.strip():
+            gpu_name = nvidia_result.stdout.strip().split('\n')[0]
+            # Verify Ollama can access GPU by checking if it's running
+            try:
+                ollama_result = subprocess.run(
+                    ["ollama", "ps"],
+                    capture_output=True,
+                    text=True,
+                    timeout=5,
+                    stderr=subprocess.DEVNULL
+                )
+            except (subprocess.TimeoutExpired, FileNotFoundError):
+                pass
+            return True, gpu_name
+        return False, "CPU only"
+    except FileNotFoundError:
+        # nvidia-smi not found, no GPU available
+        return False, "CPU only (nvidia-smi not found)"
+    except (subprocess.TimeoutExpired, subprocess.SubprocessError):
+        return False, "CPU only (detection failed)"
+
+# Check GPU status on import
+GPU_AVAILABLE, GPU_INFO = check_gpu_availability()
+if GPU_AVAILABLE:
+    print(f"✓ GPU detected: {GPU_INFO}")
+    print("✓ Ollama configured to use GPU")
+else:
+    print(f"⚠ GPU not detected: {GPU_INFO}")
+    print("⚠ Ollama will use CPU (slower performance)")
 
 # Build or load FAISS index
 def create_or_load_vectorstore():

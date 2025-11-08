@@ -1,0 +1,9 @@
+# Screenshots Directory
+
+This directory should contain the following screenshots for the documentation:
+
+1. `SS1.png` - Application interface screenshot showing main features including PDF upload, GPU status, text extraction, structured JSON parsing, and RAG analysis results
+2. `SS2.png` - Analysis results screenshot showing detailed view of resume analysis including ATS score, strengths, weaknesses, improvements, recommendations, and download options
+
+Please add these two screenshots to demonstrate the key functionality of the application.
+
